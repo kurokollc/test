@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code ご提案資料</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0E0E1A;
+    --gold: #C8922A;
+    --gold-light: #E8B84B;
+    --cream: #FAF7F2;
+    --rust: #B94A2C;
+    --navy: #1A2244;
+    --navy-mid: #243060;
+    --sage: #3D6B5E;
+    --paper: #F5F0E8;
+    --white: #FFFFFF;
+    --gray: #7A7A8A;
+    --light-gray: #E8E5E0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(14,14,26,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(200,146,42,0.25);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-light);
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--ink);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-top: 5rem;
+  }
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,146,42,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,146,42,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-bg-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,146,42,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-bg-glow2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,34,68,0.8) 0%, transparent 70%);
+    bottom: -80px; left: 5%;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-subtitle {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.35rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
+  }
+  .tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(200,146,42,0.4);
+    color: var(--gold-light);
+    border-radius: 2px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    padding: 1rem 2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .hero-cta-arrow { font-size: 1.1rem; }
+
+  /* Right panel */
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .hero-stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,146,42,0.2);
+    border-radius: 8px;
+    padding: 1.4rem 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    transition: background 0.3s, border-color 0.3s;
+    animation: fadeSlideIn 0.6s both;
+  }
+  .hero-stat-card:nth-child(1) { animation-delay: 0.1s; }
+  .hero-stat-card:nth-child(2) { animation-delay: 0.2s; }
+  .hero-stat-card:nth-child(3) { animation-delay: 0.3s; }
+  .hero-stat-card:nth-child(4) { animation-delay: 0.4s; }
+  .hero-stat-card:hover {
+    background: rgba(200,146,42,0.08);
+    border-color: rgba(200,146,42,0.5);
+  }
+  .stat-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .stat-body {}
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.2rem;
+    line-height: 1.4;
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 6rem 2.5rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 1.5rem;
+    height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 1rem;
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* ─── PAIN SECTION ─── */
+  .pain-section { background: var(--paper); }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .pain-card {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .pain-card:hover { transform: translateY(-5px); box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+  .pain-card-top {
+    height: 6px;
+  }
+  .pain-card-top.rust { background: var(--rust); }
+  .pain-card-top.navy { background: var(--navy); }
+  .pain-card-top.sage { background: var(--sage); }
+  .pain-card-body { padding: 2rem; }
+  .pain-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .pain-card-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    line-height: 1.5;
+  }
+  .pain-card-desc { font-size: 0.9rem; color: var(--gray); line-height: 1.8; }
+  .pain-bottom {
+    margin-top: 3rem;
+    padding: 1.6rem 2rem;
+    background: var(--ink);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    color: var(--white);
+  }
+  .pain-bottom-icon { font-size: 2rem; }
+  .pain-bottom-text { font-family: 'Noto Serif JP', serif; font-size: 1.05rem; line-height: 1.6; }
+  .pain-bottom-text strong { color: var(--gold-light); }
+
+  /* ─── WHAT IS ─── */
+  .what-section { background: var(--ink); color: var(--white); }
+  .what-section .section-title { color: var(--white); }
+  .what-section .section-desc { color: rgba(255,255,255,0.6); }
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .what-feature-list { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+  .what-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid var(--gold);
+    transition: background 0.2s;
+  }
+  .what-feature:hover { background: rgba(200,146,42,0.08); }
+  .what-feature-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+  .what-feature-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem; color: var(--gold-light); }
+  .what-feature-desc { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+  .what-visual {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(200,146,42,0.2);
+    border-radius: 12px;
+    padding: 2.5rem;
+  }
+  .terminal {
+    background: #0D1117;
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+  }
+  .terminal-bar {
+    background: #21262D;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .terminal-dot.red { background: #FF5F57; }
+  .terminal-dot.yellow { background: #FEBC2E; }
+  .terminal-dot.green { background: #28C840; }
+  .terminal-title { margin-left: 0.5rem; color: #8B949E; font-size: 0.75rem; }
+  .terminal-body { padding: 1.2rem; line-height: 1.9; }
+  .t-prompt { color: #58A6FF; }
+  .t-cmd { color: #E6EDF3; }
+  .t-out { color: #3FB950; margin-left: 1.2rem; display: block; }
+  .t-gold { color: var(--gold-light); }
+  .t-muted { color: #8B949E; }
+
+  /* ─── FEATURES ─── */
+  .features-section { background: var(--cream); }
+  .features-header { margin-bottom: 4rem; }
+  .feature-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-bottom: 6rem;
+    padding-bottom: 6rem;
+    border-bottom: 1px solid var(--light-gray);
+  }
+  .feature-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .feature-block.reverse { direction: rtl; }
+  .feature-block.reverse > * { direction: ltr; }
+  .feature-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--light-gray);
+    line-height: 1;
+    margin-bottom: -0.5rem;
+  }
+  .feature-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .feature-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+  .feature-desc { font-size: 0.95rem; color: var(--gray); line-height: 1.9; margin-bottom: 1.8rem; }
+  .feature-bullets { display: flex; flex-direction: column; gap: 0.7rem; }
+  .feature-bullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .bullet-check {
+    width: 20px; height: 20px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 0.65rem;
+    color: var(--ink);
+    font-weight: 900;
+  }
+  .feature-visual {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  .fv-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+  }
+  .fv-title {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 1.2rem;
+  }
+  /* Before/After */
+  .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .ba-col {}
+  .ba-head {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .ba-head.before { background: #FEE2E2; color: var(--rust); }
+  .ba-head.after  { background: #D1FAE5; color: var(--sage); }
+  .ba-item { font-size: 0.82rem; color: var(--gray); padding: 0.4rem 0; border-bottom: 1px solid #F0EDE8; line-height: 1.5; display: flex; align-items: flex-start; gap: 0.5rem; }
+  .ba-item:last-child { border-bottom: none; }
+  .ba-x { color: var(--rust); font-weight: 700; }
+  .ba-ok { color: var(--sage); font-weight: 700; }
+  /* Flow */
+  .flow { display: flex; flex-direction: column; gap: 0.6rem; }
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    background: var(--cream);
+    border: 1px solid var(--light-gray);
+    transition: border-color 0.2s;
+  }
+  .flow-step:hover { border-color: var(--gold); }
+  .flow-step-num {
+    width: 28px; height: 28px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .flow-step-text { font-size: 0.88rem; line-height: 1.4; }
+  .flow-arrow { text-align: center; color: var(--gold); font-size: 1rem; margin: -0.2rem 0; }
+  /* Dept card */
+  .dept-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .dept-card {
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    border: 1px solid var(--light-gray);
+    background: var(--cream);
+    transition: all 0.2s;
+  }
+  .dept-card:hover { border-color: var(--gold); background: var(--white); }
+  .dept-card-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .dept-card-icon.gold-bg { background: rgba(200,146,42,0.15); }
+  .dept-card-icon.navy-bg { background: rgba(26,34,68,0.1); }
+  .dept-card-icon.rust-bg { background: rgba(185,74,44,0.1); }
+  .dept-card-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+  .dept-card-desc { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+
+  /* ─── SUMMARY ─── */
+  .summary-section {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .summary-section .section-title { color: var(--white); }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .sum-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,146,42,0.2);
+    border-radius: 10px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: background 0.25s, border-color 0.25s, transform 0.25s;
+  }
+  .sum-card:hover {
+    background: rgba(200,146,42,0.1);
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+  .sum-card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .sum-card-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 0.7rem;
+    line-height: 1.4;
+  }
+  .sum-card-desc { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: var(--ink);
+    text-align: center;
+    padding: 7rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-glow {
+    position: absolute;
+    width: 600px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,146,42,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .cta-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+  .cta-pre {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .cta-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .cta-title em { color: var(--gold-light); font-style: italic; }
+  .cta-sub { font-size: 1rem; color: rgba(255,255,255,0.55); margin-bottom: 2.5rem; line-height: 1.8; }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 1.1rem 2.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .cta-btn:hover { background: var(--gold-light); transform: translateY(-3px); }
+  .cta-note { margin-top: 1.2rem; font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060608;
+    padding: 2rem 2.5rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── HAMBURGER ─── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 200;
+    background: none;
+    border: none;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--gold-light);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,20,0.97);
+    z-index: 150;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .mobile-menu.open { display: flex; opacity: 1; }
+  .mobile-menu a {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    width: 100%;
+    text-align: center;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold-light); }
+  .mobile-menu-close {
+    position: absolute;
+    top: 1.2rem; right: 1.5rem;
+    font-size: 1.8rem;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  /* ─── TABLET ─── */
+  @media (max-width: 900px) {
+    .hero-inner, .what-grid { grid-template-columns: 1fr; }
+    .feature-block, .feature-block.reverse { grid-template-columns: 1fr; direction: ltr; gap: 2.5rem; }
+    .pain-grid { grid-template-columns: 1fr; }
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .ba-grid { grid-template-columns: 1fr; }
+    nav { padding: 0.85rem 1.4rem; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    section { padding: 4rem 1.4rem; }
+    .feature-num { font-size: 3.5rem; }
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 600px) {
+    /* Nav */
+    nav { padding: 0.75rem 1rem; }
+    .nav-logo { font-size: 1.1rem; }
+
+    /* Hero */
+    .hero { padding-top: 4.5rem; min-height: auto; padding-bottom: 3rem; }
+    .hero-inner { gap: 2.5rem; padding: 0 1rem; }
+    .hero-eyebrow { font-size: 0.62rem; }
+    .hero-title { font-size: clamp(2.4rem, 10vw, 3.2rem); }
+    .hero-subtitle { font-size: 1.05rem; }
+    .hero-tags { gap: 0.4rem; }
+    .tag { font-size: 0.65rem; padding: 0.28rem 0.7rem; }
+    .hero-cta { font-size: 0.85rem; padding: 0.9rem 1.6rem; width: 100%; justify-content: center; }
+    .hero-right { gap: 0.75rem; }
+    .hero-stat-card { padding: 1rem 1.2rem; gap: 1rem; }
+    .stat-num { font-size: 1.6rem; }
+    .stat-label { font-size: 0.75rem; }
+
+    /* Sections */
+    section { padding: 3.5rem 1rem; }
+    .section-title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+    .section-desc { font-size: 0.9rem; }
+
+    /* Pain cards */
+    .pain-card-title { font-size: 0.95rem; }
+    .pain-card-desc { font-size: 0.82rem; }
+    .pain-bottom { flex-direction: column; gap: 0.8rem; padding: 1.2rem; }
+    .pain-bottom-text { font-size: 0.9rem; }
+
+    /* What section */
+    .what-feature { padding: 1rem; gap: 0.8rem; }
+    .what-feature-icon { font-size: 1.2rem; }
+    .what-feature-title { font-size: 0.88rem; }
+    .what-feature-desc { font-size: 0.78rem; }
+    .terminal-body { font-size: 0.75rem; padding: 0.9rem; }
+
+    /* Feature blocks */
+    .feature-block { gap: 2rem; margin-bottom: 4rem; padding-bottom: 4rem; }
+    .feature-num { font-size: 3rem; margin-bottom: -0.3rem; }
+    .feature-title { font-size: 1.6rem; }
+    .feature-desc { font-size: 0.88rem; }
+    .feature-bullet { font-size: 0.85rem; }
+    .fv-card { padding: 1.2rem; }
+    .ba-head { font-size: 0.7rem; }
+    .ba-item { font-size: 0.78rem; }
+    .flow-step-text { font-size: 0.82rem; }
+    .dept-card-title { font-size: 0.85rem; }
+    .dept-card-desc { font-size: 0.76rem; }
+
+    /* Summary */
+    .summary-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .sum-card { padding: 1.5rem 1.2rem; }
+    .sum-card-icon { font-size: 2rem; }
+    .sum-card-title { font-size: 0.88rem; }
+    .sum-card-desc { font-size: 0.76rem; }
+    .sum-card[style*="grid-column"] { grid-column: auto !important; }
+
+    /* CTA */
+    .cta-section { padding: 5rem 1rem; }
+    .cta-title { font-size: clamp(1.8rem, 8vw, 2.8rem); }
+    .cta-sub { font-size: 0.9rem; }
+    .cta-btn { width: 100%; justify-content: center; font-size: 0.95rem; padding: 1rem 1.5rem; }
+
+    /* Touch targets */
+    a, button { min-height: 44px; }
+    .dept-card { padding: 0.9rem 1rem; }
+  }
+
+  /* ─── VERY SMALL ─── */
+  @media (max-width: 380px) {
+    .hero-title { font-size: 2.1rem; }
+    .stat-num { font-size: 1.4rem; }
+    section { padding: 3rem 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Claude Code</div>
+  <ul class="nav-links">
+    <li><a href="#pain">課題</a></li>
+    <li><a href="#what">概要</a></li>
+    <li><a href="#features">できること</a></li>
+    <li><a href="#summary">まとめ</a></li>
+    <li><a href="#cta">お問い合わせ</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="メニューを開く">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose" aria-label="閉じる">✕</button>
+  <a href="#pain" class="menu-link">📋 課題</a>
+  <a href="#what" class="menu-link">💡 概要</a>
+  <a href="#features" class="menu-link">⚡ できること</a>
+  <a href="#summary" class="menu-link">📌 まとめ</a>
+  <a href="#cta" class="menu-link">📩 お問い合わせ</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-bg-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">飲食店経営者 10店舗 様 ご提案資料</div>
+      <h1 class="hero-title">
+        <em>Claude Code</em><br>で経営が、変わる。
+      </h1>
+      <p class="hero-subtitle">
+        「話しかけるだけ」で<br>あなたの店を、もっと強く。
+      </p>
+      <div class="hero-tags">
+        <span class="tag">バックオフィス自動化</span>
+        <span class="tag">AIマーケティング</span>
+        <span class="tag">AIデザイン</span>
+        <span class="tag">計数管理</span>
+        <span class="tag">BGM生成</span>
+      </div>
+      <a href="#features" class="hero-cta">
+        できることを見る
+        <span class="hero-cta-arrow">↓</span>
+      </a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-body">
+          <div class="stat-num">30<span style="font-size:1.1rem">分</span></div>
+          <div class="stat-label">10店舗分の計数管理を<br>手作業2〜3日 → 30分以内に</div>
+        </div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-body">
+          <div class="stat-num">24<span style="font-size:1.1rem">時間</span></div>
+          <div class="stat-label">AIが常時稼働。マーケ・デザイン・<br>事務作業を自動でこなす</div>
+        </div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-icon">💬</div>
+        <div class="stat-body">
+          <div class="stat-num">0<span style="font-size:1.1rem">操作</span></div>
+          <div class="stat-label">難しいPC操作は一切不要。<br>日本語で話しかけるだけ</div>
+        </div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-icon">🎧</div>
+        <div class="stat-body">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">DJ経験を活かした店内BGMを<br>シーン別に自動生成</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain-section" id="pain">
+  <div class="section-inner">
+    <div class="section-label reveal">現状の課題</div>
+    <h2 class="section-title reveal">こんなお困りごと、<br>ありませんか？</h2>
+    <p class="section-desc reveal">10店舗を束ねる経営者だからこそ、毎日がこの課題との戦いです。</p>
+
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="pain-card-top rust"></div>
+        <div class="pain-card-body">
+          <span class="pain-emoji">📋</span>
+          <div class="pain-card-title">計数管理が手作業で大変</div>
+          <div class="pain-card-desc">10店舗分の売上・原価・利益を毎月Excelに手入力。計算ミスが怖くて何度もチェック。月末は2〜3日かかる重労働になっている。</div>
+        </div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-card-top navy"></div>
+        <div class="pain-card-body">
+          <span class="pain-emoji">👁</span>
+          <div class="pain-card-title">老眼で細かい数字がつらい</div>
+          <div class="pain-card-desc">Excelの小さい文字を目を細めながら確認する作業が続く。目への負担が大きく、集中力も続かない。もっとラクに確認できれば…</div>
+        </div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-card-top sage"></div>
+        <div class="pain-card-body">
+          <span class="pain-emoji">🏢</span>
+          <div class="pain-card-title">バックオフィスが回らない</div>
+          <div class="pain-card-desc">請求書・シフト管理・仕入れ発注・スタッフへの連絡…気づけば経営者自身が事務作業に追われ、本来集中すべき経営戦略に時間を使えない。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pain-grid" style="margin-top:1.5rem;">
+      <div class="pain-card reveal">
+        <div class="pain-card-top" style="background:var(--gold);"></div>
+        <div class="pain-card-body">
+          <span class="pain-emoji">📣</span>
+          <div class="pain-card-title">マーケティングが属人的</div>
+          <div class="pain-card-desc">SNS投稿・メルマガ・クーポン企画など、担当者の経験と勘頼み。一貫したブランドで発信できず、集客が安定しない。</div>
+        </div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-card-top" style="background:#7C5CBF;"></div>
+        <div class="pain-card-body">
+          <span class="pain-emoji">🎨</span>
+          <div class="pain-card-title">デザイン外注コストが高い</div>
+          <div class="pain-card-desc">メニュー表・POP・SNS画像のたびにデザイナーに発注。時間もコストもかかるうえ、微妙な修正依頼に気を遣う。</div>
+        </div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-card-top" style="background:#D97706;"></div>
+        <div class="pain-card-body">
+          <span class="pain-emoji">🎵</span>
+          <div class="pain-card-title">好きなことに時間を使えない</div>
+          <div class="pain-card-desc">DJをやっていたので、店内のBGMへのこだわりは強い。でも事務作業に追われ、音楽を選ぶ時間すら取れない日々が続く。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pain-grid" style="margin-top:1.5rem;">
+      <div class="pain-card reveal" style="grid-column:span 3;">
+        <div class="pain-card-top" style="background:#2D7D9A;"></div>
+        <div class="pain-card-body" style="display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;">
+          <span class="pain-emoji" style="margin-bottom:0;">👥</span>
+          <div>
+            <div class="pain-card-title">労務管理・採用対応に追われる</div>
+            <div class="pain-card-desc">新入スタッフの入社手続き・書類収集・日程調整・FAQ対応——担当者が個別対応していては時間も精神力も消耗する。10店舗規模になると特に深刻。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pain-bottom reveal" style="margin-top:2rem;">
+      <div class="pain-bottom-icon">💡</div>
+      <div class="pain-bottom-text">
+        これらすべての課題を、<strong>Claude Code が「話しかけるだけ」で解決します。</strong><br>
+        むずかしい操作は一切不要。日本語でそのまま伝えれば、AIが動きます。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS -->
+<section class="what-section" id="what">
+  <div class="section-inner">
+    <div class="section-label reveal" style="color:var(--gold);">Claude Code とは</div>
+    <h2 class="section-title reveal">AIが、あなたの<br>右腕になる。</h2>
+    <p class="section-desc reveal">Claude Codeは、Anthropicが開発した最先端のAIアシスタントです。難しい操作は一切なく、日本語で話しかけるだけで計算・作成・提案まで何でもこなします。</p>
+
+    <div class="what-grid">
+      <div class="what-feature-list reveal">
+        <div class="what-feature">
+          <div class="what-feature-icon">🗣️</div>
+          <div>
+            <div class="what-feature-title">日本語でそのまま話しかけるだけ</div>
+            <div class="what-feature-desc">「先月の売上をまとめて」「SNS投稿を考えて」——自然な日本語でOK。ITリテラシーは不要です。</div>
+          </div>
+        </div>
+        <div class="what-feature">
+          <div class="what-feature-icon">⚡</div>
+          <div>
+            <div class="what-feature-title">計算・作成・提案まで全自動</div>
+            <div class="what-feature-desc">数字の集計からデザイン案の作成、マーケ施策の提案まで、AIが瞬時に処理します。</div>
+          </div>
+        </div>
+        <div class="what-feature">
+          <div class="what-feature-icon">🔍</div>
+          <div>
+            <div class="what-feature-title">大きな文字・グラフで見やすく出力</div>
+            <div class="what-feature-desc">「大きめの文字でまとめて」と伝えれば、見やすいレポートを自動生成。目への負担を最小限に。</div>
+          </div>
+        </div>
+        <div class="what-feature">
+          <div class="what-feature-icon">🕐</div>
+          <div>
+            <div class="what-feature-title">24時間、休まず働き続ける</div>
+            <div class="what-feature-desc">深夜でも早朝でも、AIは常に稼働中。思い立ったときにすぐ使えます。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="what-visual reveal">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dot red"></div>
+            <div class="terminal-dot yellow"></div>
+            <div class="terminal-dot green"></div>
+            <div class="terminal-title">Claude Code — 会話例</div>
+          </div>
+          <div class="terminal-body">
+            <span class="t-prompt">あなた: </span><span class="t-cmd">先月の10店舗の売上と原価、まとめて</span><br>
+            <span class="t-out t-gold">Claude: 承知しました。集計中...</span>
+            <span class="t-out">✅ 10店舗合計売上: 4,820万円</span>
+            <span class="t-out">📊 原価率: 31.4%（前月比 -1.2%）</span>
+            <span class="t-out">🏆 最高利益率: 渋谷店 67.8%</span>
+            <br>
+            <span class="t-prompt">あなた: </span><span class="t-cmd">来月のSNS投稿を5本考えて</span><br>
+            <span class="t-out t-gold">Claude: 季節感とブランドに合わせて提案します...</span>
+            <span class="t-out">📱 1. 【秋の新メニュー】松茸の...</span>
+            <span class="t-out">📱 2. 【スタッフ紹介】頼れる...</span>
+            <span class="t-out t-muted">... 5件生成完了</span>
+            <br>
+            <span class="t-prompt">あなた: </span><span class="t-cmd">夜の落ち着いた雰囲気に合うBGMを</span><br>
+            <span class="t-out t-gold">Claude: DJ経験を活かしたセットリスト...</span>
+            <span class="t-out">🎵 Jazz Café vol.3 — 12曲選曲完了</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="section-inner">
+    <div class="features-header">
+      <div class="section-label reveal">Claude Code でできること</div>
+      <h2 class="section-title reveal">5つの領域で、<br>経営を根本から変える。</h2>
+    </div>
+
+    <!-- 01 計数管理 -->
+    <div class="feature-block reveal">
+      <div class="feature-text">
+        <div class="feature-num">01</div>
+        <div class="feature-label">計数管理の自動化</div>
+        <h3 class="feature-title">数字とおさらば。<br>話すだけで完結。</h3>
+        <p class="feature-desc">毎月の計数管理を「先月の売上まとめて」の一言で自動化。10店舗分のデータを瞬時に集計し、大きな文字・グラフで出力します。老眼でも一目でわかる、見やすいレポートに。</p>
+        <div class="feature-bullets">
+          <div class="feature-bullet"><div class="bullet-check">✓</div>月次売上・原価・利益を自動集計</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>大きな文字・グラフで視認性UP</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>手作業2〜3日 → 30分以内に短縮</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>計算ミスゼロ。チェック作業も不要</div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="fv-card">
+          <div class="fv-title">計数管理 Before / After</div>
+          <div class="ba-grid">
+            <div class="ba-col">
+              <div class="ba-head before">😓 今まで</div>
+              <div class="ba-item"><span class="ba-x">✗</span>手作業でExcelに手入力</div>
+              <div class="ba-item"><span class="ba-x">✗</span>小さい数字を目を細めて確認</div>
+              <div class="ba-item"><span class="ba-x">✗</span>計算ミスを何度もチェック</div>
+              <div class="ba-item"><span class="ba-x">✗</span>月末2〜3日かかる</div>
+            </div>
+            <div class="ba-col">
+              <div class="ba-head after">😊 これから</div>
+              <div class="ba-item"><span class="ba-ok">✓</span>「まとめて」と話すだけ</div>
+              <div class="ba-item"><span class="ba-ok">✓</span>大きな文字・グラフで一目瞭然</div>
+              <div class="ba-item"><span class="ba-ok">✓</span>計算全自動、ミスゼロ</div>
+              <div class="ba-item"><span class="ba-ok">✓</span>30分以内に10店舗完成</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 バックオフィス -->
+    <div class="feature-block reverse reveal">
+      <div class="feature-text">
+        <div class="feature-num">02</div>
+        <div class="feature-label">バックオフィス業務の効率化</div>
+        <h3 class="feature-title">事務作業から解放。<br>経営に集中できる。</h3>
+        <p class="feature-desc">請求書の確認・シフト管理・仕入れ発注・スタッフへの連絡文作成——これらの事務作業をAIがまとめて処理。経営者が本来集中すべき「戦略」に時間を取り戻します。</p>
+        <div class="feature-bullets">
+          <div class="feature-bullet"><div class="bullet-check">✓</div>請求書・領収書の内容確認・整理</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>シフト表の作成・調整提案</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>仕入れ発注リストの自動作成</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>スタッフへの連絡文・マニュアル作成</div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="fv-card">
+          <div class="fv-title">バックオフィス業務フロー</div>
+          <div class="flow">
+            <div class="flow-step">
+              <div class="flow-step-num">1</div>
+              <div class="flow-step-text">「今月の請求書リストをまとめて」と話しかける</div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step">
+              <div class="flow-step-num">2</div>
+              <div class="flow-step-text">AIが内容を整理・金額を自動集計</div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step">
+              <div class="flow-step-num">3</div>
+              <div class="flow-step-text">支払い優先順・異常値をアラート表示</div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step">
+              <div class="flow-step-num">4</div>
+              <div class="flow-step-text">確認・承認の判断だけ経営者が行う</div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-step" style="border-color:var(--gold); background:rgba(200,146,42,0.05);">
+              <div class="flow-step-num" style="background:var(--gold); color:var(--ink);">✓</div>
+              <div class="flow-step-text" style="font-weight:700;">事務時間を70%以上削減</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 マーケティング -->
+    <div class="feature-block reveal">
+      <div class="feature-text">
+        <div class="feature-num">03</div>
+        <div class="feature-label">AIマーケティング部署</div>
+        <h3 class="feature-title">採用ゼロで<br>マーケ部署が誕生。</h3>
+        <p class="feature-desc">SNS投稿・メルマガ・クーポン企画・競合分析・販促カレンダー——これらをAIが一括担当。人を採用せずに、プロのマーケティング機能を10店舗に展開できます。</p>
+        <div class="feature-bullets">
+          <div class="feature-bullet"><div class="bullet-check">✓</div>Instagram・X投稿の文章・ハッシュタグを自動生成</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>月次販促カレンダーを自動作成</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>口コミ返信文を店舗ブランドに合わせて作成</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>競合店の動向分析・差別化提案</div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="fv-card">
+          <div class="fv-title">AIマーケティング — できること一覧</div>
+          <div class="dept-cards">
+            <div class="dept-card">
+              <div class="dept-card-icon gold-bg">📱</div>
+              <div>
+                <div class="dept-card-title">SNS運用</div>
+                <div class="dept-card-desc">投稿文・画像キャプション・ハッシュタグを自動生成。ブランドトーンを統一して定期発信。</div>
+              </div>
+            </div>
+            <div class="dept-card">
+              <div class="dept-card-icon navy-bg">📅</div>
+              <div>
+                <div class="dept-card-title">販促企画</div>
+                <div class="dept-card-desc">季節イベント・クーポン・フェアの企画案を月単位で自動作成。実施スケジュールも提案。</div>
+              </div>
+            </div>
+            <div class="dept-card">
+              <div class="dept-card-icon rust-bg">⭐</div>
+              <div>
+                <div class="dept-card-title">口コミ・レビュー管理</div>
+                <div class="dept-card-desc">Googleレビューへの返信文を店舗ごとのブランドに合わせて自動生成。印象を高める。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 デザイン -->
+    <div class="feature-block reverse reveal">
+      <div class="feature-text">
+        <div class="feature-num">04</div>
+        <div class="feature-label">AIデザイン部署</div>
+        <h3 class="feature-title">外注ゼロで<br>デザイン部署が誕生。</h3>
+        <p class="feature-desc">メニュー表・POP・チラシ・SNS用画像——デザイナーに依頼していたものをAIが即座に制作。修正も「もう少し明るく」「和風にして」と話しかけるだけで完結します。</p>
+        <div class="feature-bullets">
+          <div class="feature-bullet"><div class="bullet-check">✓</div>メニュー表・POP・チラシを即作成</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>店舗ブランドに合ったデザインを提案</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>修正も「もっと明るく」と話すだけ</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>外注費・修正待ち時間をゼロに</div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="fv-card">
+          <div class="fv-title">AIデザイン — 制作物例</div>
+          <div class="dept-cards">
+            <div class="dept-card">
+              <div class="dept-card-icon gold-bg">🍽️</div>
+              <div>
+                <div class="dept-card-title">メニュー表・POP</div>
+                <div class="dept-card-desc">「秋メニューのPOPを和風で」と伝えるだけ。印刷用データまで即座に生成。</div>
+              </div>
+            </div>
+            <div class="dept-card">
+              <div class="dept-card-icon navy-bg">📸</div>
+              <div>
+                <div class="dept-card-title">SNS・広告用ビジュアル</div>
+                <div class="dept-card-desc">Instagram投稿画像・バナー・ストーリーズ用素材を店舗ブランドに合わせて生成。</div>
+              </div>
+            </div>
+            <div class="dept-card">
+              <div class="dept-card-icon rust-bg">🎧</div>
+              <div>
+                <div class="dept-card-title">店内BGM生成（DJ活用）</div>
+                <div class="dept-card-desc">「夜の大人の雰囲気に合うJazzを」——DJ経験を活かしたセットリストをAIが提案・生成。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <!-- 05 労務管理BOT -->
+    <div class="feature-block reveal">
+      <div class="feature-text">
+        <div class="feature-num">05</div>
+        <div class="feature-label">労務管理BOT</div>
+        <h3 class="feature-title">入社から定着まで、<br>AIが伴走する。</h3>
+        <p class="feature-desc">入社手続き・オリエンテーション日程調整・スタッフからのよくある質問——これらをAI BOTが24時間自動で処理。採用担当者の工数を大幅に削減し、新入社員の不安もすぐに解消します。</p>
+        <div class="feature-bullets">
+          <div class="feature-bullet"><div class="bullet-check">✓</div>入社書類の案内・提出チェックを自動化</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>オリエンテーション日程をAIが自動調整</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>スタッフのFAQをチャットで24時間対応</div>
+          <div class="feature-bullet"><div class="bullet-check">✓</div>シフト希望・有給申請もBOTで受付</div>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="fv-card">
+          <div class="fv-title">労務管理BOT — チャット対応デモ</div>
+          <div style="background:#F8F6F2;border-radius:10px;overflow:hidden;border:1px solid #E8E5E0;">
+            <div style="background:var(--navy);padding:0.7rem 1rem;display:flex;align-items:center;gap:0.6rem;">
+              <div style="width:32px;height:32px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1rem;">🤖</div>
+              <div>
+                <div style="font-size:0.8rem;font-weight:700;color:#fff;">労務管理BOT</div>
+                <div style="font-size:0.65rem;color:rgba(255,255,255,0.55);">● オンライン — 24時間対応中</div>
+              </div>
+            </div>
+            <div style="padding:1rem;display:flex;flex-direction:column;gap:0.7rem;">
+              <div style="display:flex;gap:0.5rem;align-items:flex-end;">
+                <div style="width:26px;height:26px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">🤖</div>
+                <div style="background:#fff;border-radius:12px 12px 12px 2px;padding:0.6rem 0.9rem;font-size:0.8rem;line-height:1.6;max-width:80%;box-shadow:0 1px 4px rgba(0,0,0,0.08);">
+                  ご入社おめでとうございます🎉<br>入社手続きのご案内をします。まず<b>雇用契約書</b>と<b>マイナンバー</b>をご準備ください。
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <div style="background:var(--navy);color:#fff;border-radius:12px 12px 2px 12px;padding:0.6rem 0.9rem;font-size:0.8rem;line-height:1.6;max-width:80%;">
+                  有給って入社すぐ使えますか？
+                </div>
+              </div>
+              <div style="display:flex;gap:0.5rem;align-items:flex-end;">
+                <div style="width:26px;height:26px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">🤖</div>
+                <div style="background:#fff;border-radius:12px 12px 12px 2px;padding:0.6rem 0.9rem;font-size:0.8rem;line-height:1.6;max-width:80%;box-shadow:0 1px 4px rgba(0,0,0,0.08);">
+                  入社6ヶ月後から<b>10日間</b>付与されます。申請はこのチャットから「有給申請」とお送りください✅
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <div style="background:var(--navy);color:#fff;border-radius:12px 12px 2px 12px;padding:0.6rem 0.9rem;font-size:0.8rem;line-height:1.6;max-width:80%;">
+                  オリエンテーションはいつですか？
+                </div>
+              </div>
+              <div style="display:flex;gap:0.5rem;align-items:flex-end;">
+                <div style="width:26px;height:26px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;">🤖</div>
+                <div style="background:#fff;border-radius:12px 12px 12px 2px;padding:0.6rem 0.9rem;font-size:0.8rem;line-height:1.6;max-width:80%;box-shadow:0 1px 4px rgba(0,0,0,0.08);">
+                  ご都合のよい日程を3候補教えてください。担当者と自動調整して<b>1時間以内</b>に確定します📅
+                </div>
+              </div>
+            </div>
+            <div style="padding:0.6rem 1rem;border-top:1px solid #E8E5E0;display:flex;gap:0.5rem;align-items:center;">
+              <div style="flex:1;background:#fff;border:1px solid #E0DDD8;border-radius:20px;padding:0.45rem 1rem;font-size:0.78rem;color:#bbb;">メッセージを入力…</div>
+              <div style="width:32px;height:32px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:var(--ink);font-weight:900;">▶</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="summary-section" id="summary">
+  <div class="section-inner">
+    <div class="section-label reveal" style="color:var(--gold);">まとめ</div>
+    <h2 class="section-title reveal">5つの価値を、<br>まるごと提供。</h2>
+    <div class="summary-grid">
+      <div class="sum-card reveal">
+        <div class="sum-card-icon">📊</div>
+        <div class="sum-card-title">計数管理の完全自動化</div>
+        <div class="sum-card-desc">10店舗分の売上・原価・利益を話しかけるだけで集計。月末の重労働が30分に。</div>
+      </div>
+      <div class="sum-card reveal">
+        <div class="sum-card-icon">🏢</div>
+        <div class="sum-card-title">バックオフィス効率化</div>
+        <div class="sum-card-desc">請求書・シフト・発注・連絡文をAIが処理。経営者は戦略に集中できる。</div>
+      </div>
+      <div class="sum-card reveal">
+        <div class="sum-card-icon">📣</div>
+        <div class="sum-card-title">AIマーケティング部署</div>
+        <div class="sum-card-desc">採用ゼロでSNS・販促・口コミ管理を自動化。一貫したブランド発信を実現。</div>
+      </div>
+      <div class="sum-card reveal">
+        <div class="sum-card-icon">🎨</div>
+        <div class="sum-card-title">AIデザイン部署</div>
+        <div class="sum-card-desc">メニュー表・POP・SNS画像を即作成。外注費と待ち時間をゼロに。</div>
+      </div>
+      <div class="sum-card reveal" style="grid-column:2/4;">
+        <div class="sum-card-icon">🤖</div>
+        <div class="sum-card-title">労務管理BOT</div>
+        <div class="sum-card-desc">入社手続きからFAQ対応まで、AIが24時間自動で処理。スタッフの不安を即解消し、担当者の工数を大幅削減。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <div class="cta-pre">Next Step</div>
+    <h2 class="cta-title">まずは<em>1店舗</em>から、<br>無料でお試しください。</h2>
+    <p class="cta-sub">
+      難しい導入手順は一切ありません。<br>
+      「話しかけるだけ」を、ぜひ体感してください。
+    </p>
+    <a href="#" class="cta-btn">
+      無料相談・お問い合わせ
+      <span>→</span>
+    </a>
+    <div class="cta-note">初期費用ゼロ・最短1日で開始できます</div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Claude Code Proposal — Confidential
+</footer>
+
+<script>
+  // ── Mobile menu ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuClose = document.getElementById('menuClose');
+
+  function openMenu() {
+    mobileMenu.classList.add('open');
+    hamburger.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  hamburger.addEventListener('click', openMenu);
+  menuClose.addEventListener('click', closeMenu);
+  document.querySelectorAll('.menu-link').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // ── Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // stagger within the same parent
+        const siblings = Array.from(entry.target.parentElement.querySelectorAll('.reveal'));
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, idx * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Hero stat cards entrance
+  document.querySelectorAll('.hero-stat-card').forEach((card, i) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateX(30px)';
+    setTimeout(() => {
+      card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      card.style.opacity = '1';
+      card.style.transform = 'translateX(0)';
+    }, 300 + i * 120);
+  });
+
+  // Hero left entrance
+  const heroLeft = document.querySelector('.hero-left');
+  if (heroLeft) {
+    heroLeft.style.opacity = '0';
+    heroLeft.style.transform = 'translateY(20px)';
+    setTimeout(() => {
+      heroLeft.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+      heroLeft.style.opacity = '1';
+      heroLeft.style.transform = 'translateY(0)';
+    }, 100);
+  }
+</script>
+</body>
+</html>
